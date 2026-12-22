@@ -90,6 +90,7 @@ function visuals(i,p) {
  }
 }
 function render(index,doAnim=false,face=0){
+ hideDesktopTooltip();
  finishInk();
  clearCurl();
  const oldIndex=current, oldBook=book.firstElementChild&&!book.hidden?book:null;
@@ -116,7 +117,7 @@ function render(index,doAnim=false,face=0){
    book.querySelectorAll('.hotspot').forEach(el=>{
     const ids=el.dataset.paras.split(',').map(Number);
     const update=()=>{const pv=book.querySelector('.preview');if(pv)pv.textContent=ids.map(n=>p.paragraphs[n]).join('\n\n')};
-    el.addEventListener('pointerenter',update);el.addEventListener('focus',update);
+    el.addEventListener('pointerenter',e=>{if(!(desktopTooltipCapable()&&e.pointerType==='mouse'))update()});el.addEventListener('focus',update);
     el.addEventListener('click',()=>showText(ids));
    });
    book.querySelectorAll('.fulltext').forEach(b=>b.addEventListener('click',showNotebook));
@@ -134,7 +135,7 @@ function render(index,doAnim=false,face=0){
  $('progress').querySelectorAll('button').forEach(b=>b.onclick=()=>render(Number(b.dataset.page),true));
 }
 function openReader(index,face=0){hideModal(false);home.hidden=true;reader.hidden=false;render(index,false,face)}
-function goHome(){finishInk();clearCurl();hideModal(false);if(focusMode)toggleFocus();setTool('read');$('annotationBar').hidden=true;reader.hidden=true;home.hidden=false;updateHome();$('start').focus()}
+function goHome(){hideDesktopTooltip();finishInk();clearCurl();hideModal(false);if(focusMode)toggleFocus();setTool('read');$('annotationBar').hidden=true;reader.hidden=true;home.hidden=false;updateHome();$('start').focus()}
 function navigate(n){
  if(drawing)finishInk();
  if(singleMode()){
@@ -144,7 +145,7 @@ function navigate(n){
   if(p===0)render(-1,true);else if(p>pages.length*2)render(pages.length,true);else render(spreadOf(p),true,sideOf(p));
  }else{const target=current+n;if(target>=-1&&target<=pages.length)render(target,true)}
 }
-function openModal(kind,title){clearCurl();if(modal.hidden)lastFocus=document.activeElement;modalKind=kind;$('drawerTitle').textContent=title;modal.hidden=false;home.inert=true;reader.inert=true;drawer.focus();}
+function openModal(kind,title){hideDesktopTooltip();clearCurl();if(modal.hidden)lastFocus=document.activeElement;modalKind=kind;$('drawerTitle').textContent=title;modal.hidden=false;home.inert=true;reader.inert=true;drawer.focus();}
 function hideModal(restore=true){if(modal.hidden)return;modal.hidden=true;home.inert=false;reader.inert=false;modalKind='';if(restore&&lastFocus&&lastFocus.isConnected)lastFocus.focus();lastFocus=null;}
 function showText(ids){
  if(current<0||current>=pages.length)return;
@@ -216,6 +217,7 @@ function getCurlMarkup(index,side){
  return leaf(p,index,side,v[side==='left'?0:1]);
 }
 function makeCurl(handle,dir,top){
+ hideDesktopTooltip();
  clearCurl();
  const target=current+dir;
  if(reader.hidden||current>=pages.length||target< -1||target>pages.length||singleMode()||prefs.zoom>100||currentTool!=='read'||!modal.hidden)return null;
@@ -572,6 +574,7 @@ function installInk(canvas,n,face){
 }
 function setTool(tool){
  if(!['read','pen','highlight','erase'].includes(tool))return;
+ hideDesktopTooltip();
  finishInk();currentTool=tool;reader.dataset.tool=tool;clearCurl();
  for(const t of ['read','pen','highlight','erase'])$('tool-'+t).setAttribute('aria-pressed',String(t===tool));
  $('annotation').setAttribute('aria-pressed',String(!$('annotationBar').hidden));
@@ -591,6 +594,7 @@ function stepZoom(dir){const next=dir>0?ZOOM_STEPS.find(z=>z>prefs.zoom):[...ZOO
 function stepFont(dir){const n=FONT_STEPS.indexOf(prefs.font)+dir;if(FONT_STEPS[n])setFont(FONT_STEPS[n])}
 function scaleLayout(availW,availH,leaves,baseH,actualH,zoom){const fit=Math.max(.07,Math.min(1.45,availW/(W*leaves),availH/baseH));const scale=fit*zoom/100;return {fit,scale,width:W*leaves*scale,height:actualH*scale}}
 function layoutBook(){
+ hideDesktopTooltip();
  if(reader.hidden||book.hidden||current>=pages.length||curl)return;
  if(drawing)finishInk();
  const wasSingle=layoutSingle;syncLayout();if(wasSingle!==layoutSingle&&isContent())rememberFace();
@@ -694,4 +698,113 @@ function initV21(){
  stage.addEventListener('touchcancel',()=>{gesture=null},{passive:true});
 }
 
-initV21(); updateHome();
+/* V2.2 | Pointer-following desktop tooltips. Original paragraph text only. */
+let desktopTooltip=null, desktopTooltipAnchor=null, desktopTooltipFrame=0;
+let desktopTooltipSize={width:0,height:0}, desktopTooltipPoint={x:0,y:0};
+const desktopHoverMedia=window.matchMedia('(hover: hover) and (pointer: fine)');
+function tooltipDesktopPolicy(hoverFine,ua='',platform='',touchPoints=0){
+ // iPadOS may report a desktop Mac user agent even when a trackpad is attached.
+ return !!hoverFine&&!/iPhone|iPad|iPod|Android|Mobile|Tablet|Silk|Kindle/i.test(ua)&&
+ !(platform==='MacIntel'&&touchPoints>1);
+}
+function desktopTooltipCapable(){
+ const nav=window.navigator||{};
+ return tooltipDesktopPolicy(desktopHoverMedia.matches,nav.userAgent||'',nav.platform||'',nav.maxTouchPoints||0);
+}
+function tooltipCoordinates(x,y,width,height,viewportWidth,viewportHeight){
+ const gap=16,pad=10;
+ const maxX=Math.max(pad,viewportWidth-width-pad),maxY=Math.max(pad,viewportHeight-height-pad);
+ const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
+ const left=x+gap+width<=viewportWidth-pad?x+gap:x-gap-width>=pad?x-gap-width:clamp(x+gap,pad,maxX);
+ const top=y+gap+height<=viewportHeight-pad?y+gap:y-gap-height>=pad?y-gap-height:clamp(y+gap,pad,maxY);
+ return {left:clamp(left,pad,maxX),top:clamp(top,pad,maxY)};
+}
+function tooltipOriginalText(paragraphs,indices){
+ if(!Array.isArray(paragraphs))return '';
+ return [...new Set(indices)].filter(n=>Number.isInteger(n)&&n>=0&&n<paragraphs.length).map(n=>paragraphs[n]).join('\n\n');
+}
+function tooltipAnchorFor(target){
+ const anchor=target&&typeof target.closest==='function'?target.closest('.inline-highlight,.hotspot'):null;
+ if(!anchor)return null;
+ const paper=anchor.closest('.paper');
+ // Ignore folded/animating clones and all other controls.
+ return paper&&paper.parentElement===book?anchor:null;
+}
+function tooltipSourceFor(anchor){
+ if(!anchor||!isContent())return '';
+ if(anchor.classList.contains('inline-highlight')){
+  const paragraph=anchor.closest('.intro-text[data-content]');
+  if(!paragraph)return '';
+  return tooltipOriginalText(pages[current].paragraphs,[Number(paragraph.dataset.content)]);
+ }
+ const raw=anchor.dataset.paras;
+ if(!raw)return '';
+ return tooltipOriginalText(pages[current].paragraphs,raw.split(',').map(Number));
+}
+function tooltipCanShow(event){
+ return desktopTooltipCapable()&&event.pointerType==='mouse'&&
+ !reader.hidden&&!book.hidden&&modal.hidden&&currentTool==='read'&&
+ !drawing&&!curl&&isContent()&&!(event.buttons>0);
+}
+function positionDesktopTooltip(){
+ if(!desktopTooltipAnchor||!desktopTooltip)return;
+ const p=tooltipCoordinates(desktopTooltipPoint.x,desktopTooltipPoint.y,
+  desktopTooltipSize.width,desktopTooltipSize.height,window.innerWidth,window.innerHeight);
+ desktopTooltip.style.transform='translate3d('+Math.round(p.left)+'px,'+Math.round(p.top)+'px,0)';
+}
+function hideDesktopTooltip(){
+ if(desktopTooltipFrame){cancelAnimationFrame(desktopTooltipFrame);desktopTooltipFrame=0}
+ desktopTooltipAnchor=null;
+ if(desktopTooltip){desktopTooltip.classList.remove('is-visible');desktopTooltip.setAttribute('aria-hidden','true')}
+}
+function onDesktopTooltipMove(event){
+ if(!tooltipCanShow(event)){hideDesktopTooltip();return}
+ const anchor=tooltipAnchorFor(event.target);
+ if(!anchor){hideDesktopTooltip();return}
+ desktopTooltipPoint={x:event.clientX,y:event.clientY};
+ if(anchor!==desktopTooltipAnchor){
+  const content=tooltipSourceFor(anchor);
+  if(!content){hideDesktopTooltip();return}
+  desktopTooltipAnchor=anchor;
+  desktopTooltip.textContent=content;
+  const r=desktopTooltip.getBoundingClientRect();
+  desktopTooltipSize={width:r.width,height:r.height};
+  positionDesktopTooltip();
+  desktopTooltip.classList.add('is-visible');
+  // The same original text is already available in the page and in hotspot dialogs.
+  desktopTooltip.setAttribute('aria-hidden','true');
+ }else if(!desktopTooltipFrame){
+  desktopTooltipFrame=requestAnimationFrame(()=>{desktopTooltipFrame=0;positionDesktopTooltip()});
+ }
+}
+function syncDesktopTooltipPolicy(){
+ reader.dataset.desktopTooltip=String(desktopTooltipCapable());
+ hideDesktopTooltip();
+}
+function initDesktopTooltip(){
+ desktopTooltip=document.createElement('div');
+ desktopTooltip.id='desktopTooltip';
+ desktopTooltip.className='desktop-tooltip';
+ desktopTooltip.setAttribute('role','tooltip');
+ desktopTooltip.setAttribute('aria-hidden','true');
+ document.body.append(desktopTooltip);
+ syncDesktopTooltipPolicy();
+ book.addEventListener('pointerover',onDesktopTooltipMove);
+ book.addEventListener('pointermove',onDesktopTooltipMove,{passive:true});
+ book.addEventListener('pointerout',e=>{
+  if(tooltipAnchorFor(e.relatedTarget)!==desktopTooltipAnchor)hideDesktopTooltip();
+ });
+ book.addEventListener('pointerleave',hideDesktopTooltip);
+ book.addEventListener('pointerdown',hideDesktopTooltip,{capture:true});
+ book.addEventListener('pointercancel',hideDesktopTooltip);
+ stage.addEventListener('scroll',hideDesktopTooltip,{passive:true});
+ window.addEventListener('resize',syncDesktopTooltipPolicy,{passive:true});
+ window.addEventListener('blur',hideDesktopTooltip);
+ document.addEventListener('visibilitychange',hideDesktopTooltip);
+ document.addEventListener('fullscreenchange',hideDesktopTooltip);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')hideDesktopTooltip()});
+ if(typeof desktopHoverMedia.addEventListener==='function')desktopHoverMedia.addEventListener('change',syncDesktopTooltipPolicy);
+ else if(typeof desktopHoverMedia.addListener==='function')desktopHoverMedia.addListener(syncDesktopTooltipPolicy);
+}
+
+initV21(); initDesktopTooltip(); updateHome();

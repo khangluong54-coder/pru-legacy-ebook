@@ -563,3 +563,34 @@ body.curl-dragging .drag-corner::after{opacity:0}
 .reader[data-zoomed="true"] .drag-corner{display:none!important}
 @media(max-width:390px){.reader-title{font-size:10px}.toolbar-btn{min-width:29px}.reader-mark{height:22px}}
 
+
+/* V2.2 | Desktop only. Keep the original reserved preview space for stable page geometry. */
+.desktop-tooltip{
+ position:fixed;left:0;top:0;z-index:60;box-sizing:border-box;
+ width:max-content;max-width:min(420px,calc(100vw - 20px));
+ max-height:calc(100vh - 20px);overflow:hidden;
+ padding:13px 17px 13px 15px;background:#fff;color:#373A36;
+ border:1px solid #D9E1E2;border-left:3px solid #ED1B2E;border-radius:5px;
+ box-shadow:0 12px 30px #373a362b,0 2px 6px #373a3610;
+ font-family:Albert,Arial,sans-serif;font-size:14px;line-height:1.47;
+ text-align:left;font-weight:400;white-space:pre-wrap;overflow-wrap:break-word;
+ pointer-events:none;opacity:0;visibility:hidden;
+ transition:opacity .13s ease,visibility 0s linear .13s;
+}
+.desktop-tooltip.is-visible{
+ opacity:1;visibility:visible;transition:opacity .13s ease,visibility 0s;
+}
+.reader[data-desktop-tooltip="true"] .book .preview{
+ visibility:hidden!important;
+}
+@media(hover:hover) and (pointer:fine){
+ .reader[data-desktop-tooltip="true"][data-tool="read"] .inline-highlight{
+  cursor:help;
+ }
+}
+@media not all and (hover:hover) and (pointer:fine){
+ .desktop-tooltip{display:none!important;}
+}
+@media(prefers-reduced-motion:reduce){
+ .desktop-tooltip,.desktop-tooltip.is-visible{transition:none!important}
+}
