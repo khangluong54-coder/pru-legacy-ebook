@@ -36,3 +36,9 @@ Giải nén ZIP vào một thư mục, mở `index.html` bằng trình duyệt. 
 
 ## Lưu ý duyệt
 Bản V3.0 giữ nguyên nội dung văn xuôi V2.2, các đoạn mới được bố trí theo slide ảnh và tài liệu Word cung cấp. Ảnh chụp slide được đọc và dựng lại infographic bằng HTML/CSS, không nhúng ảnh slide. Hình chân dung sử dụng asset sẵn có V2.2; tình huống Anh Minh minh họa bằng sơ đồ. Kiểm tra chữ và số liệu mới đối chiếu ảnh gốc trước khi phát hành. Link đã mở được bằng công cụ truy xuất, vẫn cần test trong trình duyệt công ty.
+
+## V3.0.1
+Nếu đang dùng V3.0, chỉ cần thay index.html và css/reader.css trên GitHub. Giữ nguyên thư viện asset, JavaScript và dữ liệu V3.0.
+
+## V3.0.2
+Nếu đang dùng V3.0.1, thay css/reader.css và js/content-v3.js, bổ sung assets/persona-overview.png. Không cần thay các file khác.

@@ -702,3 +702,36 @@ body.curl-dragging .drag-corner::after{opacity:0}
 .book .profile-list{font-size:calc(14px * var(--font-factor));line-height:1.38}
 .book .reference-links{font-size:calc(11.8px * var(--font-factor));gap:5px 12px}
 .drawer-content .reference-links{display:grid;gap:8px;font-size:13px;padding-top:12px;margin-top:13px;border-top:1px solid var(--line)}
+
+
+/* V3.0.1 — subtitle on the original cover art; proportional at every width. */
+.cover-art .cover-subtitle {
+  position: absolute;
+  left: 8.0%;
+  top: 39.15%;
+  max-width: 83%;
+  margin: 0;
+  color: #373A36;
+  font: 700 12px/1.16 Albert, Arial, sans-serif;
+  font-size: 3.32cqw;
+  letter-spacing: -.012em;
+  white-space: nowrap;
+  pointer-events: none;
+  text-align: left;
+}
+.hero-copy > .hero-rule { display: none; }
+.hero-copy > .hero-actions { margin-top: clamp(24px, 3vw, 42px); }
+@media (max-width: 640px) {
+  .hero-copy > .hero-actions { margin-top: 20px; }
+}
+
+/* V3.0.2 — image on physical page 07; omit transparent lower padding only. */
+.book .persona-overview {
+  flex: 0 0 auto;
+  width: 100%;
+  aspect-ratio: 960 / 448;
+  margin: 20px 0 13px;
+  background: url('../assets/persona-overview.png') top center / 100% auto no-repeat;
+  overflow: hidden;
+  border-radius: 3px;
+}
