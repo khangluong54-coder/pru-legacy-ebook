@@ -735,3 +735,7 @@ body.curl-dragging .drag-corner::after{opacity:0}
   overflow: hidden;
   border-radius: 3px;
 }
+/* Ẩn thông tin trang đang đọc trên trang chủ */
+#homeProgress {
+    display: none !important;
+}
