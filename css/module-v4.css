@@ -52,3 +52,8 @@
  .mv-panel .mv-voice button{font-size:15px;min-height:44px}
  .mv-panel .mv-voice{top:-12px}
 }
+
+/* Recorded voice: the current sentence has a stable, readable area. */
+.mv-caption:not(:empty){min-height:58px;max-height:74px;padding:6px 8px;background:#fff9ed;border-left:3px solid #C6A66A;border-radius:3px}
+.mv-voice button[data-module-play="lead"]{background:#751230;color:#fff;border-color:#751230}
+.mv-voice button[data-module-play="lead"]:hover{background:#8a2040}

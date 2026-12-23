@@ -1,44 +1,38 @@
-# HÀNH TRÌNH KIẾN TẠO DI SẢN — V3.0
-Interactive Learning Edition · Prudential
+# HÀNH TRÌNH KIẾN TẠO DI SẢN — V4.1
+Voice Narration Edition · Bản cập nhật đủ 8/8 bản thu
 
 ## Chạy thử
-Giải nén ZIP vào một thư mục, mở `index.html` bằng trình duyệt. Giữ nguyên cấu trúc `assets/`, `css/`, `js/`. Không cần npm hay server ứng dụng. Các hyperlink nghiên cứu cần internet; PDF minh họa đi cùng bộ file.
+Giải nén ZIP, mở index.html. Không cần npm hoặc backend. Giữ nguyên assets/, css/, js/. Bản HTML offline đã nhúng font, ảnh, script; link nghiên cứu vẫn cần mạng.
 
-## Cập nhật GitHub Pages
-1. Sao lưu repository hiện tại hoặc tạo branch review V3.0 trước khi cập nhật main.
-2. Sau khi được duyệt, giải nén ZIP và upload **nội dung bên trong** thư mục đã giải nén vào thư mục gốc repository `pru-legacy-ebook`. Không upload nguyên file ZIP, không đặt toàn bộ bên trong một folder mới.
-3. Thay `index.html`, các thư mục `css/`, `js/`, `assets/` và tài liệu hướng dẫn; giữ cấu trúc tương đối.
-4. Commit với thông điệp `V3.0 – Interactive Learning Edition`. Settings > Pages: nhánh main, /(root). Đợi deployment thành công trong Actions.
-5. Mở đường link hiện tại và refresh. Test trên Desktop, iPhone và iPad trước khi gửi cho người đọc.
+## Phạm vi cập nhật
+- 01–12: giữ nguyên nội dung và công cụ đọc của V3.0.5 (bao gồm sửa bìa, ẩn text vị trí đọc, hình chân dung, kim tự tháp).
+- 13–14: Anh Minh và câu hỏi cuộc đời.
+- 15–16: Nguyên tắc pháp lý cơ bản về thừa kế.
+- 17–18: Thừa kế thông qua hợp đồng BHNT.
+- 19–20: Câu chuyện Anh Minh — A–D, 6 ảnh minh họa PruQuote, zoom.
+- 21–22: Di sản là lời cam kết.
+- 23–24: Nhật ký học tập của tôi.
+- Bìa sau là ảnh văn phòng không chữ; mục lục không đánh số.
 
-**Phạm vi chia sẻ:** Bộ ZIP chứa tài liệu minh họa do người dùng cung cấp, các nội dung huấn luyện từ slide có đánh dấu Confidential và font/asset thương hiệu. Chỉ commit lên repository công khai sau khi có quyền công bố các nội dung mới và PDF; repository công khai cho phép tải xuống trực tiếp, kể cả asset. Bản này chưa được đăng lên GitHub.
+## Giọng đọc
+8 bản MP3 do người dùng cung cấp được tích hợp nguyên file: 5 lời dẫn, 3 chuyển mạch. Bản thu mới S02_Transition(1).MP3 đã được kiểm tra tín hiệu và lưu dưới tên S02_Transition.mp3.
+- Bấm Nghe lời dẫn để phát MP3. Bấm nút nội dung chuyển mạch trên màn 01–03 để nghe câu chuyển; tự tới màn kế tiếp sau khi phát hết. Bấm lại nút để bỏ qua. Các nút mục lục/đi trang thường không kích hoạt audio.
+- Tạm dừng/tiếp tục, nghe lại, tắt tiếng; chuyển màn/đóng panel dừng âm thanh. Không tự phát lúc mở màn.
+- Phụ đề nguyên văn storyboard được canh ước lượng theo khoảng lặng giữa các câu, cần đối chiếu nghe thật. Chưa xác minh từng từ bản thu. Voice toàn văn chưa thu: dùng giọng hệ thống tiếng Việt local nếu có, nếu không thì báo không hỗ trợ.
+- Giữ nguyên audio gốc; chuẩn hóa tên file S03_Tranistion.mp3 thành S03_Transition.mp3. Không chỉnh sửa nội dung âm thanh.
+- Offline HTML đã nhúng audio; Web ZIP có assets/audio.
+- Bản V4.1 đã đủ 8 bản thu. Cần nghe đối chiếu thực tế và duyệt quyền công bố nội dung, hình và giọng đọc trước khi cập nhật GitHub công khai.
 
-## 16 mặt nội dung (không tính mục lục và bìa)
-- 01–02: Những con số biết nói
-- 03–04: Kim tự tháp gia sản
-- 05–06: Khi Nhận Thức Chưa Đi Cùng Hành Động
-- 07–08: Hồ sơ khách hàng thượng lưu, thách thức
-- 09–10: Chân dung khách hàng thượng lưu
-- 11–12: La bàn giá trị di sản
-- 13–14: PRUBảo Vệ Tối Đa 2.0 – Tối đa giá trị (tình huống Anh Minh)
-- 15–16: Nhật ký học tập của tôi
-- Bìa sau: trắng.
+## GitHub Pages
+Đây là bản review chưa publish. Trước khi công bố, xin xác nhận quyền chia sẻ các slide bổ sung, ảnh, font và 6 ảnh minh họa đã che định danh. Không công bố nguyên PDF gốc hoặc storyboard nội bộ. Nếu repository hiện tại vẫn có assets/BMH-Anh-Minh.pdf, việc tải đè ZIP KHÔNG tự xóa file cũ. Xóa riêng file này nếu không còn được phép công bố; file lịch sử commit vẫn có thể tồn tại.
+Sau khi được duyệt:
+1. Sao lưu repo hiện tại, tạo branch review nếu muốn giữ phiên bản đã chạy.
+2. Giải nén ZIP, upload nội dung bên trong vào root repo hiện tại, không upload chính ZIP. Thay index.html, css/, js/, assets/; giữ cấu trúc file.
+3. Commit: V4.1 - Voice Narration Edition
+4. Đợi Pages deployment thành công và kiểm tra link trên desktop, iPhone, iPad. Refresh nếu cache cũ.
 
-## Công cụ đọc
-- Nút điều hướng, click & drag góc trang ở desktop khi vừa màn hình; vuốt hoặc bấm nút trên cảm ứng.
-- Chữ 85–145%, zoom 100–250%; phóng lớn có thể cuộn để đọc rõ.
-- 40 mục Glossary (10 Slide 17, 14 Slide 19, 16 Slide 20) và 7 hyperlink; di chuột xem giải thích, click/tap mở thẻ chi tiết.
-- Mỗi trang có nút đánh dấu và Sticker Note. Bút, highlight, gôm, hoàn tác và làm lại vẫn dùng như V2.2.
-- Sổ tay có nhật ký, xuất TXT (văn bản + danh sách dấu trang/nét ghi chú), sao lưu/khôi phục JSON V3.0 (bao gồm cả nét bút).
-- Dữ liệu lưu cục bộ trên từng thiết bị/trình duyệt; không đồng bộ qua mạng. V3.0 dùng khóa lưu riêng để tránh di chuyển nét bút V2.2 sang vị trí không tương ứng. Dữ liệu V2.2 không bị xóa, nhưng không tự chuyển sang V3.0. Trình duyệt chặn lưu trữ có thể không lưu được; nên sao lưu.
-- PDF BMH Anh Minh gốc 34 trang được giữ nguyên; mở tab mới. Bản minh họa không phải cam kết kết quả, xem các điều kiện và lưu ý đi kèm tại trang 14/PDF.
-- Phiên bản offline HTML tích hợp font, hình ảnh và PDF; không cần thư mục phụ. Link ngoài vẫn cần internet.
+## Dữ liệu người học
+Ghi chú, bookmark, tiến trình lưu cục bộ. V4 lưu khóa riêng; khi có dữ liệu V3 trong cùng origin, chuyển trang 1–12 và nhật ký (15–16 sang 23–24); ghi chú/nét đánh dấu sản phẩm cũ 13–14 ở lại V3 để tránh gán sai vị trí. Xuất JSON V4 để sao lưu. Chưa có LMS/SCORM tracking. Không có đồng bộ đa thiết bị.
 
-## Lưu ý duyệt
-Bản V3.0 giữ nguyên nội dung văn xuôi V2.2, các đoạn mới được bố trí theo slide ảnh và tài liệu Word cung cấp. Ảnh chụp slide được đọc và dựng lại infographic bằng HTML/CSS, không nhúng ảnh slide. Hình chân dung sử dụng asset sẵn có V2.2; tình huống Anh Minh minh họa bằng sơ đồ. Kiểm tra chữ và số liệu mới đối chiếu ảnh gốc trước khi phát hành. Link đã mở được bằng công cụ truy xuất, vẫn cần test trong trình duyệt công ty.
-
-## V3.0.1
-Nếu đang dùng V3.0, chỉ cần thay index.html và css/reader.css trên GitHub. Giữ nguyên thư viện asset, JavaScript và dữ liệu V3.0.
-
-## V3.0.2
-Nếu đang dùng V3.0.1, thay css/reader.css và js/content-v3.js, bổ sung assets/persona-overview.png. Không cần thay các file khác.
+## Giới hạn chờ duyệt
+Nội dung slide 23–27 chép theo hình cung cấp và Word storyboard. Slide 18–22 không có đủ ảnh/nội dung nguyên văn trong đầu vào hiện tại; các cụm storyboard liên quan được đưa vào riêng, không giả định đã tái tạo các slide thiếu. Hình gia đình dùng ảnh từ slide 27; hình cha-con dùng slide 24. Phần kết sử dụng lời dẫn storyboard và bản nguyên văn slide 27, chờ đối chiếu artwork/kịch bản kết chính thức. Các căn cứ pháp lý và số liệu theo tài liệu cung cấp, không phải kiểm định pháp lý/tài chính. Giữ lưu ý đi kèm và đối chiếu RA trước phát hành.
