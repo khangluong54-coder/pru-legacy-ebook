@@ -636,12 +636,24 @@ body.curl-dragging .drag-corner::after{opacity:0}
 .subheading{font-size:calc(18px * var(--font-factor));line-height:1.14;margin:10px 0 6px;color:var(--dark);font-weight:700}
 .miniheading{font-size:calc(13.5px * var(--font-factor));line-height:1.25;margin:7px 0 4px}
 .slide-copy,.profile-list{font-size:calc(13.5px * var(--font-factor));line-height:1.4;margin:0 0 7px}
-.pyramid-v3{width:100%;display:flex;flex-direction:column;align-items:center;gap:3px;margin:25px auto 16px;padding:0;filter:drop-shadow(0 6px 8px #373a3618)}
-.book .pyramid-v3 .pyr-tier{clip-path:polygon(9% 0,91% 0,100% 100%,0 100%);height:62px;border:0;border-radius:0;display:flex;align-items:center;justify-content:center;font-size:calc(14px * var(--font-factor));padding:3px 6%;white-space:nowrap;font-weight:700}
-.book .pyramid-v3 .top{clip-path:polygon(50% 0,100% 100%,0 100%);height:102px;width:46%;background:linear-gradient(160deg,#b50f22,#ED1B2E);color:white;align-items:flex-end;padding:0 1% 14px;font-size:calc(11.2px * min(var(--font-factor),1.12))}
-.book .pyramid-v3 .upper{width:64%;background:#68737A;color:white}
-.book .pyramid-v3 .lower{width:82%;background:#ED1B2E;color:white}
-.book .pyramid-v3 .base{width:100%;background:#D9E1E2;color:#373A36}
+/* V3.0.5 — one shared triangular silhouette, with clickable horizontal tiers. */
+.pyramid-v3{width:100%;margin:25px auto 16px;padding:0;filter:drop-shadow(0 6px 8px #373a3618)}
+.book .pyramid-v3 .pyramid-shape{
+  width:100%;display:flex;flex-direction:column;align-items:stretch;gap:3px;
+  -webkit-clip-path:polygon(50% 0,100% 100%,0 100%);
+  clip-path:polygon(50% 0,100% 100%,0 100%);
+}
+.book .pyramid-v3 .pyr-tier{
+  box-sizing:border-box;width:100%;min-width:0;flex:0 0 auto;
+  -webkit-clip-path:none;clip-path:none;height:62px;border:0;border-radius:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:calc(14px * var(--font-factor));padding:3px 6%;white-space:nowrap;font-weight:700
+}
+.book .pyramid-v3 .top{height:102px;background:linear-gradient(160deg,#b50f22,#ED1B2E);color:white;align-items:flex-end;padding:0 1% 10px;font-size:calc(11.2px * min(var(--font-factor),1.12))}
+.book .pyramid-v3 .upper{background:#68737A;color:white}
+.book .pyramid-v3 .lower{background:#ED1B2E;color:white}
+.book .pyramid-v3 .base{background:#D9E1E2;color:#373A36}
+
 .persona-pair{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:13px 0 10px}
 .book .persona-pair .persona-img{width:100%;aspect-ratio:1/1.12;border-radius:3px}
 .profile-brief{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;align-items:center;padding-top:8px;border-top:1px solid var(--line);margin-top:10px}
@@ -735,43 +747,6 @@ body.curl-dragging .drag-corner::after{opacity:0}
   overflow: hidden;
   border-radius: 3px;
 }
-/* Ẩn thông tin trang đang đọc trên trang chủ */
-#homeProgress {
-    display: none !important;
-}
-/* Căn chỉnh kim tự tháp gia sản */
-.book .pyramid-v3 {
-    gap: 3px;
-}
 
-.book .pyramid-v3 .pyr-tier {
-    width: 100%;
-    flex-shrink: 0;
-}
-
-.book .pyramid-v3 .top {
-    clip-path: polygon(
-        50% 0, 67.17% 100%, 32.83% 100%
-    );
-}
-
-.book .pyramid-v3 .upper {
-    clip-path: polygon(
-        32.32% 0, 67.68% 0,
-        78.11% 100%, 21.89% 100%
-    );
-}
-
-.book .pyramid-v3 .lower {
-    clip-path: polygon(
-        21.38% 0, 78.62% 0,
-        89.06% 100%, 10.94% 100%
-    );
-}
-
-.book .pyramid-v3 .base {
-    clip-path: polygon(
-        10.44% 0, 89.56% 0,
-        100% 100%, 0 100%
-    );
-}
+/* Keep reading position internally, but hide the home status line. */
+#homeProgress{display:none!important}
