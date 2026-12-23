@@ -1,11 +1,7 @@
-# V2.1 — Interactive Reading Edition
-
-- Base: V1.9.1 Original Titles; các nguồn JSON được giữ nguyên byte-for-byte.
-- Responsive 1/2 mặt, tự fit theo cả chiều cao và rộng, điều hướng đủ 10 mặt, nhớ mặt đang đọc.
-- Cỡ chữ 85%, 100%, 115%, 130%, 145%; zoom 100–250%; pinch cảm ứng và reset.
-- Nét viết, bút dạ, gôm, màu tuỳ chọn, độ dày, undo/redo, xoá theo mặt, lưu cục bộ.
-- Bookmark theo mặt, Sổ tay thay nút xem toàn bộ, sao lưu/khôi phục JSON.
-- Tìm kiếm từ khoá, chuyển đúng mặt; progress bar; Focus Mode; âm thanh giấy tùy chọn.
-- Giữ click/drag góc giấy, mục lục không đánh số, số mặt 01–10, bìa sau trắng, không ribbon trang chủ.
-- Chia asset/CSS/JS cho GitHub; standalone nhúng đầy đủ local.
-- Chưa kiểm thử hình ảnh/gesture trên trình duyệt có DOM thực hoặc thiết bị thật; cần UAT trước phát hành.
+# V3.0 — Interactive Learning Edition
+- Trang chủ: eBook, bỏ mũi tên CTA, đổi thành “Bắt đầu khám phá”, bổ sung “Tại sao cần giải pháp hoạch định di sản”. Giữ KV văn phòng và bìa sau trắng.
+- Mục lục và số trang liên tục; 16 mặt nội dung; cập nhật tiêu đề trang 05 và La bàn giá trị di sản.
+- Infographic số liệu đầy đủ hơn, kim tự tháp mới, phân trang chân dung và tình huống Anh Minh, điều kiện minh họa.
+- 40 mục Glossary theo 3 file Word, hover desktop, click/tap mở giải thích; 7 hyperlink, không thêm nhãn “Nguồn”; PDF BMH Anh Minh 34 trang.
+- Sticker Note mỗi mặt, bookmark, highlight pen, nhật ký học tập với TXT và JSON; giữ auto-fit, cỡ chữ, zoom, lật kéo, tìm kiếm.
+- Khóa lưu trữ V3.0 riêng biệt để bảo vệ dữ liệu V2.2.

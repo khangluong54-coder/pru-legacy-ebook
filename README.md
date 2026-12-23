@@ -1,37 +1,38 @@
-# HÀNH TRÌNH KIẾN TẠO DI SẢN
-## Interactive Reading Edition — V2.1
-
-Bản demo nội bộ phát triển từ V1.9.1. Giữ nguyên 32 đoạn nội dung gốc, 10 mặt sách, mục lục, bìa và thương hiệu đã cung cấp. Web App tĩnh, không cần backend, CDN, npm hoặc build.
+# HÀNH TRÌNH KIẾN TẠO DI SẢN — V3.0
+Interactive Learning Edition · Prudential
 
 ## Chạy thử
-- Mở `index.html` sau khi giải nén đầy đủ, hoặc phục vụ thư mục bằng `python3 -m http.server 8000`, rồi vào `http://localhost:8000`.
-- Trình đọc tự chọn 1 mặt trên iPhone/iPad dọc, 2 mặt trên desktop/iPad ngang khi đủ rộng.
-- Mặc định vừa màn hình, không cuộn nội dung; tăng cỡ chữ hoặc zoom có thể cần cuộn/pan. Cỡ chữ 85–145%; zoom 100–250% tính theo kích thước vừa màn hình. Nút Vừa màn hình trả về 100% cả hai.
-- Đọc: nút trang trước/sau, phím mũi tên, vuốt ngang trên thiết bị cảm ứng ở mức đọc mặc định, kéo góc giấy trên chế độ 2 mặt khi không zoom.
-- Ghi chú: mở thanh Ghi chú, chọn bút/dạ/gôm, chọn màu (cả màu tuỳ ý) và nét; khi muốn lật trang hãy chọn chế độ đọc hoặc nút điều hướng. Hoàn tác/Làm lại và Xoá áp dụng cho mặt hiện tại; trên desktop chạm/click vào mặt cần thao tác. Dấu trang ở góc mỗi mặt.
-- Sổ tay: truy cập trang đánh dấu/ghi chú; Sao lưu và Khôi phục bằng JSON. Khôi phục sẽ thay thế dữ liệu hiện tại sau khi xác nhận.
-- Tìm kiếm: nhập từ khoá tiếng Việt, chọn đoạn phù hợp để chuyển đúng mặt sách.
-- Chế độ tập trung: ẩn giao diện điều hướng; nhấn Thoát tập trung hoặc Esc để quay lại. Âm thanh lật trang là hiệu ứng tạo bằng Web Audio, tắt mặc định.
-- Ghi chú được lưu bằng localStorage theo trình duyệt và địa chỉ website, không gửi lên server; một số trình xem tệp HTML trên iOS/file:// có thể hạn chế lưu. Dùng sao lưu JSON để chuyển sang trình duyệt/địa chỉ khác.
-- Zoom và resize giữ hình học nét vẽ trong cùng mặt sách. Khi cỡ chữ làm văn bản xuống dòng khác, nét vẽ được neo gần khối nội dung; có thể lệch nhẹ so với từng chữ.
-- Chưa có tài khoản, backend hoặc đồng bộ tự động đa thiết bị.
+Giải nén ZIP vào một thư mục, mở `index.html` bằng trình duyệt. Giữ nguyên cấu trúc `assets/`, `css/`, `js/`. Không cần npm hay server ứng dụng. Các hyperlink nghiên cứu cần internet; PDF minh họa đi cùng bộ file.
 
-## Đưa lên GitHub
-1. Tạo một repository riêng, ví dụ `pru-legacy-ebook`. Chọn Private nếu chưa được duyệt công bố.
-2. Giải nén ZIP; upload **nội dung bên trong thư mục** sao cho `index.html` nằm ngay ở root cùng `assets/`, `css/`, `js/` và README. Giữ nguyên thư mục tài nguyên. Không upload riêng file ZIP.
-3. Commit lên nhánh `main`. Có thể dùng GitHub Desktop hoặc trang Add file > Upload files. File `.nojekyll` giúp phục vụ site tĩnh nguyên trạng.
-4. Nếu đã được phép xuất bản và tài khoản/repo hỗ trợ Pages, vào Settings > Pages > Build and deployment > Deploy from a branch > main > / (root) > Save. Sau khi triển khai hoàn tất, dùng URL Pages được GitHub hiển thị để mở trên iPhone/iPad hoặc tạo QR.
-5. **Lưu ý quyền truy cập**: repository Private không bảo đảm Pages private. Kiểm tra điều kiện gói dịch vụ, cấu hình truy cập và chính sách Prudential trước khi bật Pages. Chỉ publish sau khi có phê duyệt cho nội dung, hình ảnh, logo và font. Nếu cần bảo mật, dùng hosting nội bộ có xác thực.
+## Cập nhật GitHub Pages
+1. Sao lưu repository hiện tại hoặc tạo branch review V3.0 trước khi cập nhật main.
+2. Sau khi được duyệt, giải nén ZIP và upload **nội dung bên trong** thư mục đã giải nén vào thư mục gốc repository `pru-legacy-ebook`. Không upload nguyên file ZIP, không đặt toàn bộ bên trong một folder mới.
+3. Thay `index.html`, các thư mục `css/`, `js/`, `assets/` và tài liệu hướng dẫn; giữ cấu trúc tương đối.
+4. Commit với thông điệp `V3.0 – Interactive Learning Edition`. Settings > Pages: nhánh main, /(root). Đợi deployment thành công trong Actions.
+5. Mở đường link hiện tại và refresh. Test trên Desktop, iPhone và iPad trước khi gửi cho người đọc.
 
-Tài liệu GitHub: https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
+**Phạm vi chia sẻ:** Bộ ZIP chứa tài liệu minh họa do người dùng cung cấp, các nội dung huấn luyện từ slide có đánh dấu Confidential và font/asset thương hiệu. Chỉ commit lên repository công khai sau khi có quyền công bố các nội dung mới và PDF; repository công khai cho phép tải xuống trực tiếp, kể cả asset. Bản này chưa được đăng lên GitHub.
 
-## Cấu trúc
-- index.html — nội dung và shell giao diện
-- css/reader.css — toàn bộ giao diện và responsive
-- js/reader.js — đọc, lật, zoom, ghi chú, tìm kiếm, sổ tay
-- assets/ — ảnh bìa, logo, hình tình huống, 4 font gốc
-- CHANGELOG.md — phạm vi nâng cấp
-- TESTING.md — kết quả kiểm thử và checklist thiết bị thật
-- .nojekyll — static Pages
+## 16 mặt nội dung (không tính mục lục và bìa)
+- 01–02: Những con số biết nói
+- 03–04: Kim tự tháp gia sản
+- 05–06: Khi Nhận Thức Chưa Đi Cùng Hành Động
+- 07–08: Hồ sơ khách hàng thượng lưu, thách thức
+- 09–10: Chân dung khách hàng thượng lưu
+- 11–12: La bàn giá trị di sản
+- 13–14: PRUBảo Vệ Tối Đa 2.0 – Tối đa giá trị (tình huống Anh Minh)
+- 15–16: Nhật ký học tập của tôi
+- Bìa sau: trắng.
 
-Không có thư viện bên ngoài hay dữ liệu cá nhân được đóng gói. Chưa đẩy lên GitHub: cần quyền truy cập repository và quyết định quyền xuất bản của chủ sở hữu.
+## Công cụ đọc
+- Nút điều hướng, click & drag góc trang ở desktop khi vừa màn hình; vuốt hoặc bấm nút trên cảm ứng.
+- Chữ 85–145%, zoom 100–250%; phóng lớn có thể cuộn để đọc rõ.
+- 40 mục Glossary (10 Slide 17, 14 Slide 19, 16 Slide 20) và 7 hyperlink; di chuột xem giải thích, click/tap mở thẻ chi tiết.
+- Mỗi trang có nút đánh dấu và Sticker Note. Bút, highlight, gôm, hoàn tác và làm lại vẫn dùng như V2.2.
+- Sổ tay có nhật ký, xuất TXT (văn bản + danh sách dấu trang/nét ghi chú), sao lưu/khôi phục JSON V3.0 (bao gồm cả nét bút).
+- Dữ liệu lưu cục bộ trên từng thiết bị/trình duyệt; không đồng bộ qua mạng. V3.0 dùng khóa lưu riêng để tránh di chuyển nét bút V2.2 sang vị trí không tương ứng. Dữ liệu V2.2 không bị xóa, nhưng không tự chuyển sang V3.0. Trình duyệt chặn lưu trữ có thể không lưu được; nên sao lưu.
+- PDF BMH Anh Minh gốc 34 trang được giữ nguyên; mở tab mới. Bản minh họa không phải cam kết kết quả, xem các điều kiện và lưu ý đi kèm tại trang 14/PDF.
+- Phiên bản offline HTML tích hợp font, hình ảnh và PDF; không cần thư mục phụ. Link ngoài vẫn cần internet.
+
+## Lưu ý duyệt
+Bản V3.0 giữ nguyên nội dung văn xuôi V2.2, các đoạn mới được bố trí theo slide ảnh và tài liệu Word cung cấp. Ảnh chụp slide được đọc và dựng lại infographic bằng HTML/CSS, không nhúng ảnh slide. Hình chân dung sử dụng asset sẵn có V2.2; tình huống Anh Minh minh họa bằng sơ đồ. Kiểm tra chữ và số liệu mới đối chiếu ảnh gốc trước khi phát hành. Link đã mở được bằng công cụ truy xuất, vẫn cần test trong trình duyệt công ty.
