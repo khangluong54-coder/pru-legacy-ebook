@@ -739,3 +739,39 @@ body.curl-dragging .drag-corner::after{opacity:0}
 #homeProgress {
     display: none !important;
 }
+/* Căn chỉnh kim tự tháp gia sản */
+.book .pyramid-v3 {
+    gap: 3px;
+}
+
+.book .pyramid-v3 .pyr-tier {
+    width: 100%;
+    flex-shrink: 0;
+}
+
+.book .pyramid-v3 .top {
+    clip-path: polygon(
+        50% 0, 67.17% 100%, 32.83% 100%
+    );
+}
+
+.book .pyramid-v3 .upper {
+    clip-path: polygon(
+        32.32% 0, 67.68% 0,
+        78.11% 100%, 21.89% 100%
+    );
+}
+
+.book .pyramid-v3 .lower {
+    clip-path: polygon(
+        21.38% 0, 78.62% 0,
+        89.06% 100%, 10.94% 100%
+    );
+}
+
+.book .pyramid-v3 .base {
+    clip-path: polygon(
+        10.44% 0, 89.56% 0,
+        100% 100%, 0 100%
+    );
+}
