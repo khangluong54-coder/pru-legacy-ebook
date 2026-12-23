@@ -4,13 +4,17 @@ const $=id=>document.getElementById(id);
 const home=$('home'),reader=$('reader'),stage=$('stage'),book=$('book'),modal=$('modal'),drawer=$('drawer')||modal.querySelector('.drawer');
 let current=-1, lastFocus=null, modalKind='', animating=false;
 let saved=null; const seen=new Set();
-try {const v=localStorage.getItem('pru-legacy-v40-progress');if(v!==null){const n=Number(v);if(Number.isInteger(n)&&n>=0&&n<pages.length)saved=n;} JSON.parse(localStorage.getItem('pru-legacy-v40-seen')||'[]').forEach(n=>{if(Number.isInteger(n))seen.add(n)});}catch(e){}
+const oldSpread=n=>n<7?n:n===7?7:n===8?9:n+2;
+const oldFace=n=>Number.isInteger(n)&&n>=1&&n<=24?(n<=15?n:n===16?17:n===17?19:n===18?21:n+4):null;
+const remapLegacyObj=(o,ink=false)=>Object.fromEntries(Object.entries(o||{}).filter(([k])=>oldFace(+k)&&(!ink||+k<15||+k>18)).map(([k,v])=>[oldFace(+k),v]));
+function remapV4(d){return {...d,marks:remapLegacyObj(d.marks),notes:remapLegacyObj(d.notes),ink:remapLegacyObj(d.ink,true),visited:(d.visited||[]).map(oldFace).filter(Boolean),savedPage:oldFace(d.savedPage)};} 
+try {const cv=localStorage.getItem('pru-legacy-v42-progress'),legacy=cv===null;const v=legacy?localStorage.getItem('pru-legacy-v40-progress'):cv;if(v!==null){const n=legacy?oldSpread(Number(v)):Number(v);if(Number.isInteger(n)&&n>=0&&n<pages.length)saved=n;} JSON.parse(localStorage.getItem(legacy?'pru-legacy-v40-seen':'pru-legacy-v42-seen')||'[]').forEach(n=>{if(Number.isInteger(n))seen.add(legacy?oldSpread(n):n)});}catch(e){}
 const esc=s=>String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 const concept=p=>p.source.split('Concept: ').pop();
 const heading=p=>p.heading;
 const chapterTitle=(p,i)=>p.heading.includes('|')?p.heading.split('|').slice(1).join('|').trim():'';
 const sourceReference=p=>p.source.split(/\s*\|\s*Concept:/)[0].trim();
-function save(i){if(i<0||i>=pages.length)return;saved=i;seen.add(i);try{localStorage.setItem('pru-legacy-v40-progress',String(i));localStorage.setItem('pru-legacy-v40-seen',JSON.stringify([...seen]))}catch(e){} updateHome()}
+function save(i){if(i<0||i>=pages.length)return;saved=i;seen.add(i);try{localStorage.setItem('pru-legacy-v42-progress',String(i));localStorage.setItem('pru-legacy-v42-seen',JSON.stringify([...seen]))}catch(e){} updateHome()}
 const pageNo=(i,side)=>String(i*2+(side==='left'?1:2)).padStart(2,'0');
 const pageRange=i=>pageNo(i,'left')+'–'+pageNo(i,'right');
 const spreadTitle=i=>'TRANG '+pageRange(i)+(chapterTitle(pages[i],i)?' | '+chapterTitle(pages[i],i):'');
@@ -44,12 +48,12 @@ function textIntro(p,ids,pageIndex){return ids.map(i=>'<p class="intro-text" dat
 function pHead(p,i,which){
  const title=chapterTitle(p,i);
  const head='<div class="paper-head"><span class="chapter-no">TRANG '+pageNo(i,which)+'</span></div>';
- return head+(which==='left'&&title?'<h1 class="paper-title">'+esc(title)+'</h1><div class="paper-rule"></div>':'');
+ return head+(which==='left'&&title&&!p.infographic?'<h1 class="paper-title">'+esc(title)+'</h1><div class="paper-rule"></div>':'');
 }
 const preview=()=>'<div class="preview" aria-live="polite"></div>';
 const actions=()=>'<div class="paper-actions"><button class="primary small fulltext">Sổ tay của tôi <span aria-hidden="true">↗</span></button></div>';
 const pNum=(i,side)=>'<div class="page-number"><span>'+pageNo(i,side)+'</span><span>'+esc(side==='left'?'':'eBook')+'</span></div>';
-function leaf(p,i,side,inside){return '<article class="paper '+side+(i>=6&&i<=10?' module-paper':'')+'"><div class="paper-inner">'+pHead(p,i,side)+inside+pNum(i,side)+'</div></article>'}
+function leaf(p,i,side,inside){return '<article class="paper '+side+(moduleIndex(i)>=0?' module-paper':'')+(p.infographic?' infographic-paper':'')+'"><div class="paper-inner">'+pHead(p,i,side)+inside+pNum(i,side)+'</div></article>'}
 function tocLeaf(side){
  if(side==='left')return '<article class="paper left contents-blank" aria-hidden="true"></article>';
  return '<article class="paper right contents-paper" aria-label="Mục lục"><div class="paper-inner"><h1 class="paper-title">MỤC LỤC</h1><div class="paper-rule"></div><nav class="contents-list" aria-label="Mục lục">'+pages.map((p,i)=>{
@@ -57,7 +61,7 @@ function tocLeaf(side){
   return '<button type="button" class="contents-item" data-page="'+i+'" aria-label="'+esc(title?title+' – Trang '+range:'Trang '+range)+'"><b>'+esc(title||'Trang '+range)+'</b>'+(title?'<span class="contents-range">'+range+'</span>':'<span class="contents-range" aria-hidden="true">↗</span>')+'</button>';
  }).join('')+'</nav><div class="contents-space"></div><div class="contents-footer">eBook</div></div></article>';
 }
-function visuals(i,p){return i>=6&&i<=10?moduleVisuals(i,p):visualsV3(i===11?7:i,p)}
+function visuals(i,p){return moduleIndex(i)>=0?moduleVisuals(i,p):visualsV3(i===pages.length-1?7:i,p)}
 function render(index,doAnim=false,face=0){
  moduleStop();
  hideDesktopTooltip();
@@ -92,7 +96,7 @@ function render(index,doAnim=false,face=0){
    });
    book.querySelectorAll('.fulltext').forEach(b=>b.addEventListener('click',showNotebook));
    bindV3Content();
-   if(current>=6&&current<=10)bindModule(book);
+   if(moduleIndex(current)>=0)bindModule(book);
   }
   book.querySelectorAll('.paper').forEach(el=>el.scrollTop=0);
   if(flip){book.append(flip);setTimeout(()=>flip.remove(),650)}
@@ -372,14 +376,15 @@ if(typeof ResizeObserver!=='undefined'){
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(scheduleFit);
 
 /* V2.1 | responsive, annotation, notebook and search. */
-const W=560, MIN_H=740, STORE='pru-legacy-v40-reader';
+const W=560, MIN_H=740, STORE='pru-legacy-v42-reader';
 const FONT_STEPS=[85,100,115,130,145], ZOOM_STEPS=[100,125,150,175,200,250];
 const DEFAULT_STATE={font:100,zoom:100,face:0,savedPage:null,marks:{},ink:{},visited:[],sound:false,notes:{},journal:''};
 let prefs=JSON.parse(JSON.stringify(DEFAULT_STATE)), storageOK=true;
 try{
  const raw=localStorage.getItem(STORE);
  if(raw){const data=JSON.parse(raw);prefs={...prefs,...data};}
- else {const legacy=localStorage.getItem('pru-legacy-v30-reader');if(legacy){const d=JSON.parse(legacy),mapPage=n=>n<=12?n:n===15?23:n===16?24:null;const mapObj=o=>Object.fromEntries(Object.entries(o||{}).filter(([k])=>mapPage(+k)).map(([k,v])=>[mapPage(+k),v]));prefs={...prefs,font:d.font,zoom:d.zoom,sound:d.sound,journal:d.journal,marks:mapObj(d.marks),notes:mapObj(d.notes),ink:mapObj(d.ink),visited:(d.visited||[]).map(mapPage).filter(Boolean),savedPage:mapPage(d.savedPage)||null};}}
+ else if(localStorage.getItem('pru-legacy-v40-reader')){prefs={...prefs,...remapV4(JSON.parse(localStorage.getItem('pru-legacy-v40-reader')))};}
+ else {const legacy=localStorage.getItem('pru-legacy-v30-reader');if(legacy){const d=JSON.parse(legacy),mapPage=n=>n<=12?n:n===15?27:n===16?28:null;const mapObj=o=>Object.fromEntries(Object.entries(o||{}).filter(([k])=>mapPage(+k)).map(([k,v])=>[mapPage(+k),v]));prefs={...prefs,font:d.font,zoom:d.zoom,sound:d.sound,journal:d.journal,marks:mapObj(d.marks),notes:mapObj(d.notes),ink:mapObj(d.ink),visited:(d.visited||[]).map(mapPage).filter(Boolean),savedPage:mapPage(d.savedPage)||null};}}
  localStorage.setItem(STORE,JSON.stringify(prefs));
 }catch(e){storageOK=false}
 prefs.font=FONT_STEPS.includes(prefs.font)?prefs.font:100;
@@ -402,6 +407,10 @@ const icons={
  pen:'<path d="m4 20 4-1 13-13-3-3L5 16zM14 7l3 3M3 21h18"/>',
  marker:'<path d="m4 15 4 4L20 7l-4-4zM4 15l-1 6 6-2M11 8l5 5"/>',
  erase:'<path d="m4 14 10-10 7 7-10 10H7zM8 10l7 7M11 21h10"/>',
+ edit:'<path d="M4 19h16M6 15l9-9 3 3-9 9H6zM15 6l2-2 3 3-2 2"/>',
+ check:'<path d="m5 12 5 5L20 7"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/>',
+ users:'<circle cx="9" cy="7" r="3"/><circle cx="18" cy="9" r="2"/><path d="M3 20v-3a6 6 0 0 1 12 0v3M16 14a4 4 0 0 1 5 4v2"/>',
  hand:'<path d="M8 12V6a2 2 0 0 1 4 0v5-7a2 2 0 0 1 4 0v8-5a2 2 0 0 1 4 0v8a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-3l-4-6a2 2 0 0 1 3-2z"/>',
  undo:'<path d="M9 5 4 10l5 5M4 10h10a6 6 0 0 1 0 12"/>',
  redo:'<path d="m15 5 5 5-5 5m5-5H10a6 6 0 0 0 0 12"/>',
@@ -661,14 +670,14 @@ function showNotebook(){
  body.innerHTML='<p class="notebook-intro">Các trang đã đánh dấu và ghi chú trên thiết bị này.</p>'+notebookRows(ids)+'<div class="notebook-tools"><button class="primary" id="goJournal">Nhật ký học tập</button><button class="secondary" id="exportTxt">Xuất ghi chú (.txt)</button><button class="secondary" id="exportNotes">Sao lưu ghi chú (.json)</button><button class="secondary" id="importNotes">Khôi phục ghi chú</button><input id="notesFile" type="file" accept=".json,application/json" hidden></div>';
  body.querySelectorAll('[data-note-page]').forEach(b=>b.onclick=()=>gotoPage(Number(b.dataset.notePage)));
  $('goJournal').onclick=()=>gotoPage(pages.length*2);$('exportTxt').onclick=exportLearning;
- $('exportNotes').onclick=()=>downloadFile('PRU_Legacy_Notes_V4.json',JSON.stringify({version:4,marks:prefs.marks,ink:prefs.ink,notes:prefs.notes,journal:prefs.journal},null,2),'application/json');
+ $('exportNotes').onclick=()=>downloadFile('PRU_Legacy_Notes_V42.json',JSON.stringify({version:42,marks:prefs.marks,ink:prefs.ink,notes:prefs.notes,journal:prefs.journal},null,2),'application/json');
  $('importNotes').onclick=()=>$('notesFile').click();
- $('notesFile').onchange=async e=>{try{const file=e.target.files[0];if(!file)return;if(file.size>8e6)throw Error('Tệp quá lớn');const d=JSON.parse(await file.text());if(!validBackup(d))throw Error('Tệp sao lưu V4.0 không hợp lệ');if(!window.confirm('Khôi phục sẽ thay thế ghi chú và dấu trang hiện tại. Tiếp tục?'))return;prefs.marks=d.marks;prefs.ink=d.ink;prefs.notes=d.notes;prefs.journal=d.journal;for(const k of Object.keys(redoStack))delete redoStack[k];persist();resizeInk();updateNav();refreshJournal();const j=book.querySelector('.journal-input');if(j)j.value=prefs.journal;showNotebook()}catch(err){window.alert('Không thể khôi phục: '+err.message)}};
+ $('notesFile').onchange=async e=>{try{const file=e.target.files[0];if(!file)return;if(file.size>8e6)throw Error('Tệp quá lớn');let d=JSON.parse(await file.text());if(!validBackup(d))throw Error('Tệp sao lưu không hợp lệ');if(d.version===4)d=remapV4(d);if(!window.confirm('Khôi phục sẽ thay thế ghi chú và dấu trang hiện tại. Tiếp tục?'))return;prefs.marks=d.marks;prefs.ink=d.ink;prefs.notes=d.notes;prefs.journal=d.journal;for(const k of Object.keys(redoStack))delete redoStack[k];persist();resizeInk();updateNav();refreshJournal();const j=book.querySelector('.journal-input');if(j)j.value=prefs.journal;showNotebook()}catch(err){window.alert('Không thể khôi phục: '+err.message)}};
  body.scrollTop=0;
 }
 function validBackup(d){
- if(!d||d.version!==4||!d.marks||!d.ink||!d.notes||typeof d.journal!=='string'||Object.values([d.marks,d.ink,d.notes]).some(x=>typeof x!=='object'||Array.isArray(x)))return false;
- const validKey=k=>/^\d+$/.test(k)&&+k>=1&&+k<=pages.length*2;
+ if(!d||![4,42].includes(d.version)||!d.marks||!d.ink||!d.notes||typeof d.journal!=='string'||Object.values([d.marks,d.ink,d.notes]).some(x=>typeof x!=='object'||Array.isArray(x)))return false;
+ const validKey=k=>/^\d+$/.test(k)&&+k>=1&&+k<=(d.version===4?24:pages.length*2);
  return Object.entries(d.notes).every(([k,v])=>validKey(k)&&typeof v==='string'&&v.length<=12000)&&Object.entries(d.marks).every(([k,v])=>validKey(k)&&typeof v==='boolean')&&Object.entries(d.ink).every(([k,v])=>validKey(k)&&Array.isArray(v)&&v.length<5000&&v.every(a=>a&&(a.kind==='clear'||(['pen','highlight','erase'].includes(a.kind)&&/^#[0-9a-f]{6}$/i.test(a.color)&&Number.isFinite(a.width)&&a.width>0&&a.width<=100&&Array.isArray(a.points)&&a.points.length<=2400&&a.points.every(p=>p&&['x','y','a','rx','ry'].every(key=>Number.isFinite(p[key])))))));
 }
 function searchMatches(query){
@@ -754,7 +763,7 @@ function tooltipOriginalText(paragraphs,indices){
  return [...new Set(indices)].filter(n=>Number.isInteger(n)&&n>=0&&n<paragraphs.length).map(n=>paragraphs[n]).join('\n\n');
 }
 function tooltipAnchorFor(target){
- const anchor=target&&typeof target.closest==='function'?target.closest('.glossary-trigger,.inline-highlight,.hotspot,.mv-card[data-paras],.mv-step[data-paras]'):null;
+ const anchor=target&&typeof target.closest==='function'?target.closest('.glossary-trigger,.inline-highlight,.hotspot,.mv-card[data-paras],.mv-step[data-paras],.ig-heading[data-module-panel],.ig-branch-content[data-module-panel],.ig-benefit-copy[data-module-panel],.ig-big-number'):null;
  if(!anchor)return null;
  const paper=anchor.closest('.paper');
  // Ignore folded/animating clones and all other controls.
@@ -763,14 +772,15 @@ function tooltipAnchorFor(target){
 function tooltipSourceFor(anchor){
  if(!anchor||!isContent())return '';
  if(anchor.dataset.glossary&&glossary[anchor.dataset.glossary])return glossary[anchor.dataset.glossary].body;
- if(anchor.classList.contains('inline-highlight')){
-  const paragraph=anchor.closest('.intro-text[data-content]');
+ if(anchor.classList.contains('inline-highlight')||anchor.classList.contains('ig-big-number')){
+  const paragraph=anchor.closest('[data-content]');
   if(!paragraph)return '';
   return tooltipOriginalText(pages[current].paragraphs,[Number(paragraph.dataset.content)]);
  }
+ if(anchor.dataset.modulePanel&&moduleIndex(current)>=0){const i=moduleIndex(current),p=mdPanel(i,anchor.dataset.modulePanel);if(p)return tooltipOriginalText(mdParagraphs(i),p.ids);}
  const raw=anchor.dataset.paras;
  if(!raw)return '';
- return tooltipOriginalText(pages[current].paragraphs,raw.split(',').map(Number));
+ return tooltipOriginalText(anchor.dataset.modulePanel&&moduleIndex(current)>=0?mdParagraphs(moduleIndex(current)):pages[current].paragraphs,raw.split(',').map(Number));
 }
 function tooltipCanShow(event){
  return desktopTooltipCapable()&&event.pointerType==='mouse'&&

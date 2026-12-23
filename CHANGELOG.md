@@ -1,3 +1,10 @@
+# V4.2 — Interactive Infographic Edition
+- Mở rộng 24 thành 28 mặt: slide 23–26 hiển thị 56 đoạn nguồn nguyên văn trên 8 mặt (15–22), thay thế các khối chỉ có tiêu đề bằng sơ đồ và nội dung trực tiếp.
+- Đồng bộ đỏ Prudential, trắng, xám trên toàn bộ module và panel, kể cả thanh voice.
+- Bảo toàn 8 MP3, 5 lời dẫn và 3 chuyển mạch, cùng nội dung các phần khác.
+- Cập nhật mục lục, số trang, thanh tiến độ, tìm kiếm, điều hướng, ánh xạ panel và voice.
+- Tách lưu trữ V4.2; di chuyển bookmark và ghi chú chữ sang trang mới; không gán nét vẽ trang 15–18 cũ vào artwork mới.
+
 # V4.1 — Voice Narration Edition
 - Đủ 8/8 MP3, không chỉnh sửa âm thanh; phụ đề theo câu canh từ khoảng lặng. Đã bổ sung bản chuyển mạch S02 thu lại có tín hiệu.
 - 5 lời dẫn, chuyển mạch điều hướng, skip, pause, replay, mute và dừng khi chuyển màn.
