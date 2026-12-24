@@ -58,7 +58,8 @@ function leaf(p,i,side,inside){return '<article class="paper '+side+(moduleIndex
 function tocLeaf(side){
  if(side==='left')return '<article class="paper left contents-blank" aria-hidden="true"></article>';
  return '<article class="paper right contents-paper" aria-label="Mục lục"><div class="paper-inner"><h1 class="paper-title">MỤC LỤC</h1><div class="paper-rule"></div><nav class="contents-list" aria-label="Mục lục">'+pages.map((p,i)=>{
-  const title=chapterTitle(p,i),range=pageRange(i);
+  if(i===10)return ""; // continuation of the chapter starting on page 19
+  const title=chapterTitle(p,i).toLocaleUpperCase("vi-VN"),range=i===9?pageNo(i,"left")+"–"+pageNo(i+1,"right"):pageRange(i);
   return '<button type="button" class="contents-item" data-page="'+i+'" aria-label="'+esc(title?title+' – Trang '+range:'Trang '+range)+'"><b>'+esc(title||'Trang '+range)+'</b>'+(title?'<span class="contents-range">'+range+'</span>':'<span class="contents-range" aria-hidden="true">↗</span>')+'</button>';
  }).join('')+'</nav><div class="contents-space"></div><div class="contents-footer">eBook</div></div></article>';
 }
