@@ -1,2 +1,17 @@
 
 :root{--paper:#F8F4ED;--red:#751230;--dark:#2D242A;--line:#C6A66A;--cool:#C6A66A}.book>.paper,.book .module-paper,.book .paper-inner{background-color:#F8F4ED}.reader .stage{background:#EDE5D9}.book .paper-rule{background:#C6A66A}.annotation-bar{background:#F8F4ED}.reader .toolbar-btn#annotation{border:1px solid #C6A66A;color:#751230}.desktop-tooltip{background:#F8F4ED;color:#2D242A;border-color:#C6A66A;border-left-color:#751230}#compactInfo{position:fixed;z-index:1000;width:min(420px,calc(100vw - 20px));max-height:min(50vh,420px);overflow:auto;padding:18px;background:#F8F4ED;color:#2D242A;border:1px solid #C6A66A;border-left:4px solid #751230;box-shadow:0 8px 30px #2D242A33;border-radius:8px;white-space:pre-wrap;font-size:15px;line-height:1.5}#compactInfo button{float:right;margin:0 0 8px 12px;background:transparent;border:1px solid #C6A66A;color:#751230;font-size:22px}.mv-full{display:none!important}
+
+/* V4.3.2 — Immersive Reading: desktop only, preserve paper aspect ratio. */
+@media (min-width:900px) and (pointer:fine) {
+ .reader .reader-top{min-height:42px;padding:2px 14px;gap:6px}
+ .reader .reader-top .toolbar-btn{min-height:34px;padding:4px 7px}
+ .reader .reader-mark{height:25px}
+ .reader .read-settings{min-height:32px;padding:0 6px;gap:6px}
+ .reader .read-settings .tool-btn{min-height:30px;padding:2px 6px}
+ .reader .progress-strip{height:17px;gap:6px}
+ .reader .progress-step{padding:2px;min-width:18px}
+ .reader .reader-foot{min-height:36px;padding:1px 12px;gap:10px}
+ .reader .reader-foot .nav-arrow{height:32px;width:38px}
+ .reader .stage{padding:3px 8px 4px}
+ .reader[data-focus="true"] .stage{padding:3px 8px 4px}
+}

@@ -580,7 +580,7 @@ function setZoom(value,center=null){
 }
 function stepZoom(dir){const next=dir>0?ZOOM_STEPS.find(z=>z>prefs.zoom):[...ZOOM_STEPS].reverse().find(z=>z<prefs.zoom);if(next)setZoom(next)}
 function stepFont(dir){const n=FONT_STEPS.indexOf(prefs.font)+dir;if(FONT_STEPS[n])setFont(FONT_STEPS[n])}
-function scaleLayout(availW,availH,leaves,baseH,actualH,zoom){const fit=Math.max(.07,Math.min(1.45,availW/(W*leaves),availH/baseH));const scale=fit*zoom/100;return {fit,scale,width:W*leaves*scale,height:actualH*scale}}
+function scaleLayout(availW,availH,leaves,baseH,actualH,zoom){const desktop=window.matchMedia("(min-width:900px) and (pointer:fine)").matches;const fit=Math.max(.07,Math.min(desktop?2.5:1.45,availW/(W*leaves),availH/baseH));const scale=fit*zoom/100;return {fit,scale,width:W*leaves*scale,height:actualH*scale}}
 function layoutBook(){
  hideDesktopTooltip();
  if(reader.hidden||book.hidden||current>=pages.length||curl)return;
