@@ -1,0 +1,15 @@
+
+/* V4.3.2 — Immersive Reading: desktop only, preserve paper aspect ratio. */
+@media (min-width:900px) and (pointer:fine) {
+ .reader .reader-top{min-height:42px;padding:2px 14px;gap:6px}
+ .reader .reader-top .toolbar-btn{min-height:34px;padding:4px 7px}
+ .reader .reader-mark{height:25px}
+ .reader .read-settings{min-height:32px;padding:0 6px;gap:6px}
+ .reader .read-settings .tool-btn{min-height:30px;padding:2px 6px}
+ .reader .progress-strip{height:17px;gap:6px}
+ .reader .progress-step{padding:2px;min-width:18px}
+ .reader .reader-foot{min-height:36px;padding:1px 12px;gap:10px}
+ .reader .reader-foot .nav-arrow{height:32px;width:38px}
+ .reader .stage{padding:3px 8px 4px}
+ .reader[data-focus="true"] .stage{padding:3px 8px 4px}
+}

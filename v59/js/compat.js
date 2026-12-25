@@ -1,0 +1,2 @@
+/* Refit after iOS browser chrome and orientation changes. */
+(function(){let frame=0;function refit(){cancelAnimationFrame(frame);frame=requestAnimationFrame(function(){if(typeof scheduleFit==='function')scheduleFit();});}if(window.visualViewport)window.visualViewport.addEventListener('resize',refit,{passive:true});window.addEventListener('orientationchange',function(){refit();setTimeout(refit,350);},{passive:true});window.addEventListener('pageshow',refit);})();

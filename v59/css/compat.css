@@ -1,0 +1,12 @@
+/* V5.9: mobile safe areas and browser fallbacks */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.reader{height:100vh;height:100dvh}
+button,input,textarea,select{font-family:inherit}
+button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.book .drag-corner{touch-action:none;-webkit-user-select:none;user-select:none}
+@media(max-width:899px){
+.reader-top{flex-wrap:wrap;justify-content:space-between;padding-top:max(6px,env(safe-area-inset-top));padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}
+.reader-name{flex:1 1 100%;min-width:0}.reader-title{max-width:none;font-size:13px}.reader-top .toolbar{width:100%;display:flex;justify-content:space-between;gap:0;overflow-x:auto}.reader-top .toolbar-btn{flex:0 0 auto;min-width:38px;min-height:40px}.reader-top>.brand{display:none}
+.read-settings{flex-wrap:wrap;justify-content:center}.reader-foot{padding-bottom:max(5px,env(safe-area-inset-bottom))}.stage{padding-left:max(6px,env(safe-area-inset-left));padding-right:max(6px,env(safe-area-inset-right));-webkit-overflow-scrolling:touch}.drawer{max-height:90vh;max-height:90dvh}.drawer-content{-webkit-overflow-scrolling:touch}.drawer textarea,.drawer input{font-size:16px!important}
+}
+@supports not (font-size:1cqw){.cover-art .cover-subtitle{font-size:12px}}
