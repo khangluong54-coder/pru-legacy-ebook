@@ -81,12 +81,8 @@ function originalVisuals(i,p) {
   case 1: {
    const left=textIntro(p,[0,1,2,3],i)+editorial54('stairs')+actions();
    const tiers=[['CHUYỂN GIAO DI SẢN','3,4','t4'],['BẢO TOÀN TÀI SẢN',2,'t3'],['TÍCH LŨY TÀI SẢN',2,'t2'],['NỀN TẢNG TÀI CHÍNH',2,'t1']];
-   const right='<div class="feature">'+textIntro(p,[4,5],i)+`<div class="pyr57" aria-label="Kim tự tháp gia sản">${tiers.map((x,j)=>`<button type="button" class="pyr57-tier hotspot" data-paras="${x[1]}" aria-label="${esc(x[0])}" style="--j:${j}"><svg viewBox="0 0 760 750" aria-hidden="true">${[
-'<path fill="#ff292e" d="M380 10 264 203 380 242Z"/><path fill="#d92328" d="M380 10 496 203 380 242Z"/>',
-'<path fill="#3e3e3e" d="M249 228 380 184 511 228 380 272Z"/><path fill="#515151" d="M249 228 380 272 380 412 179 346Z"/><path fill="#414141" d="M511 228 380 272 380 412 581 346Z"/>',
-'<path fill="#888" d="M164 371 380 299 596 371 380 443Z"/><path fill="#a5a5a5" d="M164 371 380 443 380 583 94 488Z"/><path fill="#909090" d="M596 371 380 443 380 583 666 488Z"/>',
-'<path fill="#aaa" d="M79 513 380 413 681 513 380 613Z"/><path fill="#d8d8d8" d="M79 513 380 613 380 754 9 630Z"/><path fill="#b5b5b5" d="M681 513 380 613 380 754 751 630Z"/>'
-][j]}${j===0?'<text x="380" y="174" class="pyr58-label" font-size="24"><tspan x="380">CHUYỂN GIAO</tspan><tspan x="380" dy="27">DI SẢN</tspan></text>':`<text x="380" y="${[0,350,520,686][j]}" class="pyr58-label" font-size="34" fill="${j===1?'white':'#171717'}">${esc(x[0])}</text>`}</svg></button>`).reverse().join('')}</div>`+preview()+'</div>';
+   const art60 = ["<path d=\"M113 12 70 91 113 106Z\" fill=\"#f72b40\"/><path d=\"M113 12 156 91 113 106Z\" fill=\"#b60020\"/>", "<path d=\"M72 119 113 105 154 119 113 133Z\" fill=\"#68696d\"/><path d=\"M72 119 113 133 113 179 49 158Z\" fill=\"#484a50\"/><path d=\"M154 119 113 133 113 179 177 158Z\" fill=\"#25272c\"/>", "<path d=\"M50 185 113 164 176 185 113 206Z\" fill=\"#c5c8cc\"/><path d=\"M50 185 113 206 113 251 27 222Z\" fill=\"#b4b7bd\"/><path d=\"M176 185 113 206 113 251 199 222Z\" fill=\"#858991\"/>", "<path d=\"M28 251 113 222 198 251 113 280Z\" fill=\"#e5e6e8\"/><path d=\"M28 251 113 280 113 322 5 286Z\" fill=\"#d4d6d9\"/><path d=\"M198 251 113 280 113 322 221 286Z\" fill=\"#aeb1b7\"/>"];
+   const right='<div class="feature">'+textIntro(p,[4,5],i)+`<div class="pyr60" aria-label="Kim tự tháp gia sản"><svg class="pyr60-art" viewBox="0 0 230 340" aria-hidden="true"><ellipse cx="113" cy="326" rx="101" ry="8" fill="#222" opacity=".08"/>${art60.map((shape,j)=>`<g class="pyr60-shape" data-tier="${j}" style="--delay:${(3-j)*90}ms">${shape}</g>`).reverse().join('')}</svg><div class="pyr60-labels">${tiers.map((x,j)=>`<button type="button" class="pyr60-label hotspot" data-tier="${j}" data-paras="${x[1]}"><small>0${4-j}</small><b>${esc(x[0])}</b></button>`).join('')}</div></div>`+preview()+'</div>';
    return [left,right]
   }
   case 2: {
@@ -929,3 +925,5 @@ function initDesktopTooltip(){
 
 initV21(); initDesktopTooltip(); updateHome();
 
+
+ document.addEventListener('pointerover',function(e){var b=e.target.closest('.pyr60-label');if(b){var g=b.closest('.pyr60').querySelector('.pyr60-shape[data-tier="'+b.dataset.tier+'"]');if(g)g.classList.add('active60');}});document.addEventListener('pointerout',function(e){var b=e.target.closest('.pyr60-label');if(b&&!b.contains(e.relatedTarget)){var g=b.closest('.pyr60').querySelector('.pyr60-shape[data-tier="'+b.dataset.tier+'"]');if(g)g.classList.remove('active60');}});
